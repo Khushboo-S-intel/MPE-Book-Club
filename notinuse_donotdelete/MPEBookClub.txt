@@ -1,0 +1,61 @@
+<%@ Page Language="C#" AutoEventWireup="true" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Bookmarked Bunch – Where Stories Find Their Readers</title>
+    <meta charset="utf-8" />
+    <style>
+        /* Add your custom styles here for better presentation */
+        body { font-family: Arial, sans-serif; background: #faf9f6; margin: 30px; }
+        h1, h2 { color: #422657; }
+        .section { margin-bottom: 24px; }
+        .highlight { color: #c267f9; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="section">
+            <h1>Where Stories Find Their Readers</h1>
+            <h2>Welcome to <span class="highlight">Bookmarked Bunch!</span></h2>
+            <p>
+                Bookmarked Bunch is a vibrant, friendly book club for readers who love getting lost in a good story.
+            </p>
+            <p>
+                Whether you’re into thrillers, classics, fantasy, or heartfelt memoirs, our community welcomes all book lovers—no matter where you’re starting your reading journey.
+            </p>
+        </div>
+        <div class="section">
+            <h2>What We Do</h2>
+            <ul>
+                <li>Join our online forums or live meetups to chat about the latest read and swap recommendations.</li>
+                <li>Monthly Book Picks: Stay updated and explore new stories each month.</li>
+                <li>Lively Discussions: Engage in meaningful conversations and share diverse opinions.</li>
+                <li>Reading Challenges: Stay motivated with fun, community-wide goals and trackers.</li>
+                <li>Connect with fellow book enthusiasts: Share your love for reading with others equally passionate.</li>
+                <li>Discover new genres and authors: Try books and writers you might never have picked up on your own.</li>
+                <li>Express your views in a welcoming environment: Every opinion is respected and every voice is heard.</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h2>Why Join Bookmarked Bunch?</h2>
+            <ul>
+                <li>Be the first to know about special events—author meetups, themed gatherings, and unique reading challenges just for members.</li>
+                <li>Access exclusive book events and activities.</li>
+                <li>No experience required—just a love of books!</li>
+            </ul>
+        </div>
+        <div class="section">
+            <h3>Upcoming Event:</h3>
+            <p>
+                <strong>Launch date:</strong> 12th Aug 2025
+            </p>
+            <p>
+                Join Bookmarked Bunch—where every reader belongs!
+            </p>
+        </div>
+        <div class="section">
+            <p>Feel free to reach out: <a href="mailto:khushbookumari1556@gmail.com">khushbookumari1556@gmail.com</a></p>
+        </div>
+    </form>
+</body>
+</html>

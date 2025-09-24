@@ -1,0 +1,138 @@
+<%@ Page Language="C#" AutoEventWireup="true" CodeFile="BookClubPage.aspx.cs" Inherits="BookClubPage" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>MPE Book Club – Turning Pages, Sparking Ideas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body { font-family: 'Poppins', Arial, sans-serif; background: #f4f1f8; color: #3d2c56; }
+        nav { background: #6d4ced; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; box-shadow: 0 4px 12px rgba(109, 76, 237, 0.35); }
+        nav .logo { font-size: 1.8em; font-weight: bold; }
+        nav ul { list-style: none; display: flex; gap: 25px; }
+        nav ul li a { color: white; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: background 0.3s; }
+        nav ul li a:hover { background: rgba(255,255,255,0.15); }
+        header { background: url('images/idea_book.jpg') center/cover no-repeat; height: 360px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white; text-shadow: 2px 3px 8px rgba(0,0,0,0.7); padding: 0 16px; }
+        header h1 { font-size: 3.2rem; margin-bottom: 12px; font-weight: 700; }
+        header h2 { font-weight: 300; font-size: 1.5rem; font-style: italic; max-width: 700px; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(320px,1fr)); gap: 28px; }
+        .card { background: white; border-radius: 16px; box-shadow: 0 12px 20px rgba(101,86,156,0.15); padding: 0; overflow: hidden; opacity: 0; transform: translateY(25px); transition: transform 0.3s, box-shadow 0.3s, opacity 0.6s; }
+        .card.visible { opacity: 1; transform: translateY(0); }
+        .card-content { padding: 20px 25px; }
+        h2.section-title { color: #6d4ced; font-weight: 700; font-size: 1.85rem; margin-bottom: 16px; }
+        ul { padding-left: 18px; font-size: 1.05rem; }
+        li { margin-bottom: 10px; }
+        .vote-btn { background: #6d4ced; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; font-weight: 600; margin-top: 6px; }
+        .vote-btn:hover { background: #593ac4; }
+        .vote-count { font-weight: bold; margin-left: 12px; color: #3d2c56; }
+        footer { background: #6d4ced; color: white; text-align: center; padding: 18px; font-size: 0.95rem; font-weight: 600; margin-top: 50px; }
+        /* Suggest form */
+        .suggest-input { padding:8px; width:70%; border:1px solid #ccc; border-radius:4px; }
+        .suggest-btn { padding:8px 16px; background:#6d4ced; color:white; border:none; border-radius:4px; cursor:pointer; }
+        .suggest-btn:hover { background:#593ac4; }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cards = document.querySelectorAll('.card');
+            const obs = new IntersectionObserver(entries => {
+                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+            }, { threshold: 0.15 });
+            cards.forEach(c => obs.observe(c));
+        });
+    </script>
+</head>
+<body>
+<form id="form1" runat="server">
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">MPE Book Club</div>
+        <ul>
+            <li><a href="#featured">Club Pick</a></li>
+            <li><a href="#howitworks">How It Works</a></li>
+            <li><a href="#sciencefiction">Vote</a></li>
+            <li><a href="#suggest-book">Suggest</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <header>
+        <h1>Where Stories Spark New Adventures</h1>
+        <h2>Dive into books, share ideas, and connect with fellow story lovers.</h2>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+
+            <!-- Featured Club Pick -->
+            <section class="card" id="featured">
+                <div class="card-content">
+                    <h2 class="section-title">This Month's Club Pick</h2>
+                    <h3>Childhood's End</h3>
+                    <p>Everyone’s invited to read this together! Join our discussion on <b>August 31, 2025</b>.</p>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="card" id="howitworks">
+                <div class="card-content">
+                    <h2 class="section-title">How It Works</h2>
+                    <ul>
+                        <li>Vote for the book you want us all to read next month.</li>
+                        <li>Join the discussion group for the winning book.</li>
+                        <li>Prefer something else? Pick a different title and form your own mini-group.</li>
+                        <li>Suggest a book at any time and help shape our reading list.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Voting Section -->
+            <section class="card" id="sciencefiction">
+                <div class="card-content">
+                    <h2 class="section-title">Science Fiction Picks – Vote Now</h2>
+
+                    <div>
+                        <h3>Childhood's End</h3>
+                        <p>Arthur C. Clarke (1953): Peace-loving aliens promise utopia...</p>
+                        <asp:Button ID="btnVote1" runat="server" CssClass="vote-btn" Text="Vote" OnClick="Vote_Click" CommandArgument="1" />
+                        <asp:Label ID="lblCount1" runat="server" CssClass="vote-count" />
+                    </div>
+
+                    <div>
+                        <h3>Project Hail Mary</h3>
+                        <p>Andy Weir (2021): A teacher wakes up in another star system...</p>
+                        <asp:Button ID="btnVote2" runat="server" CssClass="vote-btn" Text="Vote" OnClick="Vote_Click" CommandArgument="2" />
+                        <asp:Label ID="lblCount2" runat="server" CssClass="vote-count" />
+                    </div>
+
+                    <div>
+                        <h3>Permutation City</h3>
+                        <p>Greg Egan (1994): Explores identity, consciousness, and reality...</p>
+                        <asp:Button ID="btnVote3" runat="server" CssClass="vote-btn" Text="Vote" OnClick="Vote_Click" CommandArgument="3" />
+                        <asp:Label ID="lblCount3" runat="server" CssClass="vote-count" />
+                    </div>
+
+                    <asp:Literal ID="VoteChartContainer" runat="server" />
+                </div>
+            </section>
+
+            <!-- Suggest a Book -->
+            <section class="card" id="suggest-book">
+                <div class="card-content">
+                    <h2 class="section-title">Suggest a Book</h2>
+                    <asp:TextBox ID="txtSuggestion" runat="server" CssClass="suggest-input" placeholder="Enter book title and author"></asp:TextBox>
+                    <asp:Button ID="btnSuggest" runat="server" CssClass="suggest-btn" Text="Submit" OnClick="Suggest_Click" />
+                    <asp:Label ID="lblSuggestBookMsg" runat="server" ForeColor="Green"></asp:Label>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 MPE Book Club | Created with passion for book lovers
+    </footer>
+</form>
+</body>
+</html>
